@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Remykoch ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        background: url('background.jpeg') center/cover no-repeat fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    /* Semi-transparent overlay for readability */
+    body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.35); /* lighter overlay */
+        z-index: 0;
+    }
+
+    /* Dark overlay to keep text readable */
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 0;
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+        max-width: 90%;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+    }
+
+    button {
+        padding: 12px 28px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 30px;
+        background: white;
+        color: #ff4b7d;
+        cursor: pointer;
+        transition: transform 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    img {
+        width: 220px;
+        height: 220px;
+        border-radius: 20px;
+        object-fit: cover;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .heart {
+        position: absolute;
+        color: rgba(255,255,255,0.7);
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+        from { bottom: -10%; opacity: 1; }
+        to { bottom: 110%; opacity: 0; transform: translateX(50px); }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="music" loop>
+    <source src="Perfect.mp4" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <img id="photo" src="photo1.jpeg" alt="Our Memory">
+    <h1 id="title">Remykocheee.......... ❤️</h1>
+    <p id="text">This little page is just for you...</p>
+    <button id="btn" onclick="nextStep()">Tap to continue</button>
+</div>
+
+<script>
+let step = 0;
+let photos = ["photo1.jpeg", "photo2.jpeg", "photo3.jpeg","photo4.jpeg"];
+let photoIndex = 0;
+
+function nextStep() {
+    // Start music after first interaction (mobile-friendly)
+    document.getElementById("music").play();
+
+    const title = document.getElementById("title");
+    const text = document.getElementById("text");
+    const img = document.getElementById("photo");
+    const btn = document.getElementById("btn");
+
+    img.src = photos[photoIndex % photos.length];
+    photoIndex++;
+
+    if (step === 0) {
+        title.innerText = "Since 23-01-2015 💫";
+        text.innerText = "The day my life became more beautiful.";
+    }
+    else if (step === 1) {
+        title.innerText = "You are my safe place 🤍";
+        text.innerText = "My smile, my strength, my happiness.";
+    }
+    else if (step === 2) {
+        title.innerText = "Every moment with you matters 💖";
+        text.innerText = "I want to build all my tomorrows with you.";
+    }
+    else if (step === 3) {
+        title.innerText = "Remykocheee ..., will you be mine forever? 💍";
+        text.innerText = "";
+        btn.innerText = "YES ❤️";
+    }
+    else {
+        title.innerText = "She said YES!!! 🎉💖";
+        text.innerText = "Forever starts today.";
+        btn.style.display = "none";
+        celebrate();
+    }
+
+    step++;
+}
+
+function celebrate() {
+    for (let i = 0; i < 40; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+        heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+    }
+}
+</script>
+
+</body>
+</html>
